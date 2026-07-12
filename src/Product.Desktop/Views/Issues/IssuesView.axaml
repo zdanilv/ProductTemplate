@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Product.Presentation.Features.Issues"
+             x:Class="Product.Desktop.Views.Issues.IssuesView"
+             x:DataType="vm:IssuesPageViewModel">
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8" Margin="8">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Создать" Command="{Binding CreateCommand}" />
+            <Button Content="Изменить" Command="{Binding EditCommand}" />
+            <Button Content="Удалить" Command="{Binding DeleteCommand}" ToolTip.Tip="{Binding DeleteToolTip}" />
+            <Button Content="Обновить" Command="{Binding RefreshCommand}" />
+            <ProgressBar Width="80" IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+        </StackPanel>
+        <TextBlock Grid.Row="1" Text="{Binding ErrorMessage}" Foreground="Crimson" IsVisible="{Binding HasError}" />
+        <DataGrid Grid.Row="2" x:CompileBindings="False"
+                  ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
+                  AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Номенклатура" Binding="{Binding ItemName}" Width="2*" />
+                <DataGridTextColumn Header="Количество" Binding="{Binding QuantityText}" />
+                <DataGridTextColumn Header="Дата операции" Binding="{Binding OperationDateText}" />
+                <DataGridTextColumn Header="Номер документа" Binding="{Binding DocumentNumber}" />
+                <DataGridTextColumn Header="Примечание" Binding="{Binding Note}" Width="2*" />
+                <DataGridTextColumn Header="Создано" Binding="{Binding CreatedAtText}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

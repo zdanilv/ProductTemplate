@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/docs/">
+    <File Path="E:/Documents/Заметки/1. Projects/Запустить YouTube-канал/Первое видео/Материал/Avalonia 12 ХОРОШО и ПЛОХО.md" />
+    <File Path="E:/Documents/Заметки/1. Projects/Запустить YouTube-канал/Первое видео/Материал/Боевой шаблон проекта Avalonia 12.md" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Product.Application/Product.Application.csproj" />
     <Project Path="src/Product.Desktop/Product.Desktop.csproj" />

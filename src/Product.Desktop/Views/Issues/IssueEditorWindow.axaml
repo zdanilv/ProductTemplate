@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Product.Presentation.Features.Issues"
+        xmlns:contracts="using:Product.Application.Contracts"
+        x:Class="Product.Desktop.Views.Issues.IssueEditorWindow"
+        x:DataType="vm:IssueEditorViewModel"
+        Title="{Binding Title}"
+        Width="600" Height="610" CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto" ColumnDefinitions="170,*" RowSpacing="10" ColumnSpacing="10">
+        <TextBlock Text="ID" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="{Binding IdText}" />
+        <TextBlock Grid.Row="1" Text="Номенклатура" VerticalAlignment="Center" />
+        <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="contracts:LookupDto">
+                    <TextBlock Text="{Binding DisplayName}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Grid.Row="2" Text="Количество" VerticalAlignment="Center" />
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Quantity}" PlaceholderText="Например, 10,500" />
+        <TextBlock Grid.Row="3" Text="Дата операции" VerticalAlignment="Center" />
+        <DatePicker Grid.Row="3" Grid.Column="1" SelectedDate="{Binding OperationDate}" />
+        <TextBlock Grid.Row="4" Text="Номер документа" VerticalAlignment="Center" />
+        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DocumentNumberText}" />
+        <TextBlock Grid.Row="5" Text="Примечание" VerticalAlignment="Top" />
+        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Note}" AcceptsReturn="True" TextWrapping="Wrap" Height="100" />
+        <TextBlock Grid.Row="6" Text="Создано" VerticalAlignment="Center" />
+        <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding CreatedAtText}" />
+        <TextBlock Grid.Row="7" Grid.ColumnSpan="2" Text="{Binding ErrorMessage}" Foreground="Crimson" IsVisible="{Binding HasError}" />
+        <StackPanel Grid.Row="9" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Content="Отмена" Command="{Binding CancelCommand}" MinWidth="90" />
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" MinWidth="100" />
+        </StackPanel>
+    </Grid>
+</Window>

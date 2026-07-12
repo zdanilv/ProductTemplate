@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Product.Presentation.Features.Units"
+        x:Class="Product.Desktop.Views.Units.UnitEditorWindow"
+        x:DataType="vm:UnitEditorViewModel"
+        Title="{Binding Title}"
+        Width="460" Height="340" CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" ColumnDefinitions="130,*" RowSpacing="10" ColumnSpacing="10">
+        <TextBlock Text="ID" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="{Binding IdText}" VerticalAlignment="Center" />
+        <TextBlock Grid.Row="1" Text="Наименование" VerticalAlignment="Center" />
+        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Name}" />
+        <TextBlock Grid.Row="2" Text="Сокращение" VerticalAlignment="Center" />
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ShortName}" />
+        <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding ErrorMessage}" Foreground="Crimson" IsVisible="{Binding HasError}" />
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Content="Отмена" Command="{Binding CancelCommand}" MinWidth="90" />
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" MinWidth="100" />
+        </StackPanel>
+    </Grid>
+</Window>

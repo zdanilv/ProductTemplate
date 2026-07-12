@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Product.Presentation.Shell"
+             x:Class="Product.Desktop.Views.MainShellView"
+             x:DataType="vm:ShellViewModel">
+    <Grid RowDefinitions="Auto,*" Margin="16">
+        <TextBlock Text="ProductTemplate" FontSize="24" FontWeight="SemiBold" Margin="4,0,0,12" />
+        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}">
+            <TabItem Header="Приход">
+                <ContentControl Content="{Binding Receipts}" />
+            </TabItem>
+            <TabItem Header="Расход">
+                <ContentControl Content="{Binding Issues}" />
+            </TabItem>
+            <TabItem Header="Номенклатура">
+                <ContentControl Content="{Binding Items}" />
+            </TabItem>
+            <TabItem Header="Категории номенклатуры">
+                <ContentControl Content="{Binding Categories}" />
+            </TabItem>
+            <TabItem Header="Единицы измерения">
+                <ContentControl Content="{Binding Units}" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>
